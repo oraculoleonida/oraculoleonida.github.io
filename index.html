@@ -289,6 +289,82 @@
   footer strong { color: var(--text); }
   footer p { max-width: 640px; margin: 0 auto 8px; font-size: .9rem; }
 
+  /* ===== Animações Oráculo de Leonida (2026-12-08) — tudo embutido, sem CDN ===== */
+
+  /* 1) Brilho neon que segue o mouse (só ponteiro fino; desligado em toque/reduced-motion) */
+  #cursor-glow {
+    position: fixed; left: 0; top: 0; width: 340px; height: 340px;
+    margin: -170px 0 0 -170px; border-radius: 50%; pointer-events: none;
+    z-index: 1; opacity: 0; transition: opacity .4s ease;
+    background: radial-gradient(circle, rgba(255,46,166,.16) 0%, rgba(0,229,255,.10) 45%, transparent 70%);
+    mix-blend-mode: screen;
+  }
+  #cursor-glow.on { opacity: 1; }
+  @media (pointer: coarse) { #cursor-glow { display: none; } }
+
+  /* 2) Botões de compra: pulso neon sutil + elevação no hover */
+  @keyframes neonPulse {
+    0%, 100% { box-shadow: 0 0 22px rgba(255,46,126,.55), 0 0 0 rgba(0,229,255,0); }
+    50% { box-shadow: 0 0 34px rgba(255,46,126,.75), 0 0 18px rgba(0,229,255,.35); }
+  }
+  .cta, .btn-buy {
+    animation: neonPulse 2.8s ease-in-out infinite;
+    transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+    will-change: transform;
+  }
+  .cta:hover, .cta:focus-visible, .btn-buy:hover, .btn-buy:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(255,46,126,.65), 0 0 24px rgba(0,229,255,.35);
+  }
+
+  /* 3) Entrada das seções ao rolar (JS adiciona .js no <html> e .visible via IntersectionObserver) */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.visible { opacity: 1; transform: none; }
+
+  /* 4) Estilo GTA VI: gradiente neon nos títulos, cards com borda neon no hover, brilho nas imagens */
+  h2 {
+    background: linear-gradient(90deg, #fff 10%, var(--pink2) 55%, var(--cyan) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  h2 .num { -webkit-text-fill-color: var(--cyan); color: var(--cyan); }
+  h1 { text-shadow: 0 0 24px rgba(255,46,166,.45), 0 0 60px rgba(0,229,255,.25); }
+  .grid3 li, .mod, .card, .episode, .legal-block {
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .grid3 li:hover, .mod:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 24px rgba(0,229,255,.35), 0 0 40px rgba(255,46,166,.18);
+  }
+  .card:hover { border-color: var(--pink2); box-shadow: 0 0 40px rgba(255,46,166,.35), 0 0 32px rgba(0,229,255,.2); }
+  .section-img, .two-col img, .hero-cover, .logo {
+    transition: box-shadow .35s ease, transform .35s ease, filter .35s ease;
+  }
+  .section-img:hover, .two-col img:hover {
+    box-shadow: 0 0 28px rgba(0,229,255,.45), 0 0 48px rgba(255,46,166,.25);
+    filter: saturate(1.08);
+  }
+  .hero-cover:hover { box-shadow: 0 0 44px rgba(255,46,166,.55), 0 0 60px rgba(0,229,255,.3); }
+
+  /* Parallax leve do herói (JS atualiza --hero-y) */
+  header.hero { background-position: center calc(50% + var(--hero-y, 0px)), center; }
+
+  /* Entrada suave do herói ao carregar */
+  @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero-grid > div { animation: heroIn .8s ease both; }
+  .hero-grid > div:last-child { animation-delay: .15s; }
+
+  /* Respeito a prefers-reduced-motion: tudo estático e visível */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cta, .btn-buy { animation: none; }
+    .hero-grid > div { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    #cursor-glow { display: none; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
   @media (max-width: 720px) {
     .hero-grid { grid-template-columns: 1fr; gap: 20px; }
     .hero-cover { max-width: 240px; }
@@ -303,6 +379,8 @@
 </style>
 </head>
 <body>
+
+<div id="cursor-glow" aria-hidden="true"></div>
 
 <div class="sticky-cta" role="region" aria-label="Comprar o guia">
   <span class="sc-price">R$ 49,90<small>Guia GAMER 2027</small></span>
@@ -344,7 +422,7 @@
 
 <main class="wrap">
 
-  <section id="guia" aria-labelledby="guia-titulo">
+  <section class="reveal" id="guia" aria-labelledby="guia-titulo">
     <div class="card">
       <p class="eyebrow">Comunidade + ebook + podcasts</p>
       <h2 id="guia-titulo">Guia o Oráculo de Leonida - GAMER 2027</h2>
@@ -363,7 +441,7 @@
     </div>
   </section>
 
-  <section id="o-que-espera" aria-labelledby="espera-titulo">
+  <section class="reveal" id="o-que-espera" aria-labelledby="espera-titulo">
     <p class="eyebrow">Dentro da comunidade</p>
     <h2 id="espera-titulo">O que espera por você</h2>
     <ol class="grid3">
@@ -373,7 +451,7 @@
     </ol>
   </section>
 
-  <section id="modulos" aria-labelledby="modulos-titulo">
+  <section class="reveal" id="modulos" aria-labelledby="modulos-titulo">
     <p class="eyebrow">Índice do guia • Edição completa de 82 páginas</p>
     <h2 id="modulos-titulo">Os 6 módulos do guia</h2>
     <p class="lead">Do setup das primeiras horas até a Platina, seguindo a ordem do jogo. Os números de páginas são os do protótipo do guia.</p>
@@ -415,7 +493,7 @@
     <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
   </section>
 
-  <section id="buckme" aria-labelledby="buckme-titulo">
+  <section class="reveal" id="buckme" aria-labelledby="buckme-titulo">
     <p class="eyebrow">Módulo 02 • Economia auditada <span class="verified">VERIFICADO</span></p>
     <h2 id="buckme-titulo">Protocolo BuckMe &amp; Family Savings</h2>
     <p class="lead">Os 4 compartimentos de dinheiro, tetos da conta corrente e descontos definitivos. Depósitos na Family Savings são irreversíveis, elevam o limite da conta corrente e alteram os créditos finais da campanha.</p>
@@ -447,7 +525,7 @@
     <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
   </section>
 
-  <section id="atlas" aria-labelledby="atlas-titulo">
+  <section class="reveal" id="atlas" aria-labelledby="atlas-titulo">
     <p class="eyebrow">Módulo 03 • Atlas tático</p>
     <h2 id="atlas-titulo">Atlas de Leonida: 6 regiões</h2>
     <p class="lead">Mapa oficial de Leonida e as 6 regiões do guia, com fontes de lucro e segredos-chave por região.</p>
@@ -464,7 +542,7 @@
     <p class="lead" style="margin-top:16px;">No guia: 2 rádios secretas WAiNK (The Vault + 4 pôsteres de <em>Sniper of La Perle</em>), 102 cartas em Vice City e os 5 sets subaquáticos de Kenton nas Keys.</p>
   </section>
 
-  <section id="segredos" aria-labelledby="segredos-titulo">
+  <section class="reveal" id="segredos" aria-labelledby="segredos-titulo">
     <p class="eyebrow">Módulo 05 • Rota Norte → Sul</p>
     <h2 id="segredos-titulo">17 segredos &amp; Easter Eggs</h2>
     <div class="two-col">
@@ -484,7 +562,7 @@
     </div>
   </section>
 
-  <section id="platina" aria-labelledby="platina-titulo">
+  <section class="reveal" id="platina" aria-labelledby="platina-titulo">
     <p class="eyebrow">Módulo 06 • Blindagem da Platina</p>
     <h2 id="platina-titulo">Checklist 100% &amp; Platina</h2>
     <img class="section-img" src="assets-drive/abertura-platina-100.jpg" alt="Troféu bússola dourada e cidade neon, abertura do módulo pós-jogo 100%">
@@ -501,7 +579,7 @@
     </div>
   </section>
 
-  <section id="redes" aria-labelledby="redes-titulo">
+  <section class="reveal" id="redes" aria-labelledby="redes-titulo">
     <h2 id="redes-titulo">Siga o Oráculo de Leonida</h2>
     <ul class="social">
       <li><a href="https://www.youtube.com/@OraculodeLeonida">YouTube</a></li>
@@ -521,7 +599,7 @@
   </section>
 
 
-  <section id="garantia" aria-labelledby="garantia-titulo">
+  <section class="reveal" id="garantia" aria-labelledby="garantia-titulo">
     <div class="legal-block">
       <p class="eyebrow">Compra segura</p>
       <h3 id="garantia-titulo">Garantia de 7 dias</h3>
@@ -539,6 +617,56 @@
   <p>Conteúdo do guia baseado no protótipo “Leonida 100% &amp; Protocolo BuckMe” e na auditoria pós-lançamento do projeto. Os valores em US$ citados no guia são dólares fictícios do jogo (BuckMe), não dinheiro real.</p>
   <p><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso e Regras da Comunidade</a> · <a href="https://oraculoleonida.hotmart.app/">Página de vendas na Hotmart</a></p>
 </footer>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  /* 1) Brilho neon que segue o mouse — só com ponteiro fino (desligado em toque) */
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var glow = document.getElementById('cursor-glow');
+  if (fine && !reduced && glow) {
+    var gx = -400, gy = -400, raf = null;
+    window.addEventListener('pointermove', function (e) {
+      gx = e.clientX; gy = e.clientY;
+      if (!raf) raf = requestAnimationFrame(function () {
+        raf = null;
+        glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+        glow.classList.add('on');
+      });
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
+  }
+
+  /* 3) Entrada das seções ao rolar (fade + leve subida) */
+  var sections = document.querySelectorAll('.reveal');
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    sections.forEach(function (s) { io.observe(s); });
+  } else {
+    sections.forEach(function (s) { s.classList.add('visible'); });
+  }
+
+  /* 4) Parallax leve do herói */
+  var hero = document.querySelector('header.hero');
+  if (hero && !reduced) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var y = window.scrollY;
+        if (y < window.innerHeight) hero.style.setProperty('--hero-y', (y * 0.25) + 'px');
+      });
+    }, { passive: true });
+  }
+})();
+</script>
 
 </body>
 </html>
