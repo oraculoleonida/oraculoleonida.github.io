@@ -4,210 +4,268 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oráculo de Leonida — Cobertura independente GTA VI</title>
-<meta name="description" content="O universo de GTA VI fica ainda melhor quando a gente explora junto. Entre para o Oráculo de Leonida: comunidade, guia do mapa e podcasts diários em um só lugar.">
+<meta name="description" content="Guia o Oráculo de Leonida - GAMER 2027: comunidade, guia do mapa de Leonida e podcasts diários em um só lugar. Leonida 100% & Protocolo BuckMe.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0a0618;
-    --bg2: #140a2e;
-    --pink: #ff2ea6;
+    --bg: #070b16;
+    --bg2: #0d1526;
+    --card: #111c33;
+    --pink: #ff2e7e;
+    --pink2: #ff2ea6;
     --cyan: #00e5ff;
     --purple: #a855f7;
+    --yellow: #ffd23f;
     --text: #f4f0ff;
-    --muted: #c9bfe8;
+    --muted: #b9c2d8;
+    --line: rgba(0,229,255,.35);
   }
+  html { scroll-behavior: smooth; }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    padding-bottom: 76px; /* espaço da barra fixa de compra */
   }
   a { color: var(--cyan); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+  /* Barra fixa de compra (sempre visível) */
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(7,11,22,.96);
+    border-top: 2px solid var(--pink);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .sticky-cta .sc-price { font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+  .sticky-cta .sc-price small { display: block; font-size: .72rem; color: var(--muted); font-weight: 400; }
+  .btn-buy {
+    flex: 1; max-width: 420px; text-align: center;
+    display: inline-block; padding: 13px 20px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: #fff; font-weight: 800; font-size: 1.02rem; text-decoration: none;
+    box-shadow: 0 0 22px rgba(255,46,126,.55);
+  }
+  .btn-buy:hover, .btn-buy:focus { filter: brightness(1.15); }
+
+  /* Topo */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 18px; background: #0a1122; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .badge {
+    display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .08em;
+    background: var(--pink); color: #fff; border-radius: 999px; padding: 5px 10px;
+  }
+  .badge.cyan { background: var(--cyan); color: #04222a; }
+  .topbar .mini-cta { color: #fff; font-weight: 800; text-decoration: none; font-size: .9rem; white-space: nowrap; }
 
   /* Hero */
   header.hero {
     position: relative;
-    text-align: center;
-    padding: 56px 20px 48px;
+    padding: 40px 0 44px;
     background:
-      linear-gradient(180deg, rgba(10,6,24,0.55) 0%, rgba(10,6,24,0.92) 78%, var(--bg) 100%),
+      linear-gradient(180deg, rgba(7,11,22,.45) 0%, rgba(7,11,22,.88) 70%, var(--bg) 100%),
       url("assets/banner-oraculo-de-leonida.jpg") center / cover no-repeat;
     border-bottom: 3px solid var(--pink);
   }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
   .logo {
-    width: min(280px, 72vw);
-    height: auto;
-    border-radius: 24px;
+    width: min(200px, 56vw); height: auto; border-radius: 20px;
     border: 3px solid var(--cyan);
-    box-shadow: 0 0 32px rgba(0,229,255,.55), 0 0 64px rgba(255,46,166,.35);
+    box-shadow: 0 0 28px rgba(0,229,255,.55), 0 0 56px rgba(255,46,126,.35);
     background: #000;
   }
+  .kicker { margin-top: 16px; font-size: .8rem; font-weight: 800; letter-spacing: .14em; color: var(--cyan); }
   h1 {
-    margin-top: 24px;
-    font-size: clamp(1.9rem, 6vw, 3.2rem);
-    line-height: 1.1;
-    letter-spacing: .01em;
-    background: linear-gradient(90deg, var(--cyan), var(--pink), var(--purple));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    margin-top: 8px; font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.02;
+    font-weight: 900; letter-spacing: .01em; text-transform: uppercase;
   }
+  h1 .pink { color: var(--pink); }
+  h1 .cyan { color: var(--cyan); }
   .slogan {
-    margin-top: 12px;
-    font-size: clamp(1.15rem, 4vw, 1.6rem);
-    font-weight: 700;
-    color: #fff;
-    text-shadow: 0 0 18px rgba(255,46,166,.8);
+    margin-top: 10px; font-size: clamp(1.15rem, 4vw, 1.6rem); font-weight: 700; color: #fff;
+    text-shadow: 0 0 18px rgba(255,46,126,.8);
   }
-  .intro {
-    max-width: 640px;
-    margin: 18px auto 0;
-    color: var(--muted);
-    font-size: 1.08rem;
+  .intro { max-width: 620px; margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; }
+  .hero-cover {
+    width: 100%; max-width: 300px; margin: 0 auto; display: block;
+    border-radius: 18px; border: 2px solid rgba(255,46,126,.6);
+    box-shadow: 0 0 32px rgba(168,85,247,.4);
   }
+  .hero-cover-cap { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 8px; }
 
-  /* Sections */
-  section { padding: 48px 0; }
-  h2 {
-    font-size: clamp(1.4rem, 4.5vw, 2rem);
-    margin-bottom: 16px;
-    color: var(--cyan);
+  /* Faixa de números (estilo capa do protótipo) */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin: 22px 0 0; border: 1px solid var(--line); border-left: 4px solid var(--cyan);
+    border-radius: 12px; overflow: hidden; background: rgba(13,21,38,.85);
   }
-  h2 .num { color: var(--pink); }
+  .stats div { padding: 14px 10px; text-align: center; }
+  .stats div + div { border-left: 1px solid rgba(255,255,255,.08); }
+  .stats b { display: block; font-size: 1.25rem; color: #fff; }
+  .stats span { font-size: .72rem; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
 
-  /* Product card */
-  .card {
-    background: linear-gradient(160deg, #1a0f3d, #12082a);
-    border: 1px solid rgba(0,229,255,.45);
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow: 0 0 32px rgba(168,85,247,.25);
-  }
-  .card h2 { margin-bottom: 6px; }
-  .card .by { color: var(--muted); margin-bottom: 12px; }
-  .price {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #fff;
-    margin: 8px 0 20px;
-  }
-  .price span { color: var(--pink); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
   .cta {
-    display: inline-block;
-    padding: 15px 28px;
-    border-radius: 999px;
+    display: inline-block; padding: 15px 28px; border-radius: 999px;
     background: linear-gradient(90deg, var(--pink), var(--purple));
-    color: #fff;
-    font-weight: 800;
-    font-size: 1.1rem;
-    text-decoration: none;
-    box-shadow: 0 0 24px rgba(255,46,166,.55);
+    color: #fff; font-weight: 800; font-size: 1.1rem; text-decoration: none;
+    box-shadow: 0 0 24px rgba(255,46,126,.55);
   }
   .cta:hover, .cta:focus { filter: brightness(1.15); }
-  .cta-note { margin-top: 12px; color: var(--muted); font-size: .95rem; }
-  .hotmart-link { display: inline-block; margin-top: 16px; }
-
-  /* Steps */
-  .steps {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .steps li {
-    background: var(--bg2);
-    border: 1px solid rgba(255,46,166,.4);
-    border-radius: 16px;
-    padding: 22px 18px;
-  }
-  .steps .step-num {
-    display: block;
-    font-size: .9rem;
-    font-weight: 800;
-    letter-spacing: .12em;
-    color: var(--pink);
-  }
-  .steps h3 { margin: 8px 0 6px; font-size: 1.15rem; color: #fff; }
-  .steps p { color: var(--muted); }
-
-  /* Episode */
-  .episode {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    background: var(--bg2);
-    border: 1px solid rgba(0,229,255,.4);
-    border-radius: 20px;
-    padding: 24px;
-    flex-wrap: wrap;
-  }
-  .episode img {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 2px solid var(--pink);
-    flex: 0 0 auto;
-  }
-  .episode h3 { font-size: 1.3rem; margin-bottom: 4px; }
-  .episode .meta { color: var(--cyan); font-weight: 700; margin-bottom: 8px; }
-  .episode p { color: var(--muted); margin-bottom: 12px; }
+  .cta-note { color: var(--muted); font-size: .92rem; }
   .btn-ghost {
-    display: inline-block;
-    padding: 11px 20px;
-    border-radius: 999px;
-    border: 2px solid var(--cyan);
-    color: var(--cyan);
-    font-weight: 700;
-    text-decoration: none;
+    display: inline-block; padding: 11px 20px; border-radius: 999px;
+    border: 2px solid var(--cyan); color: var(--cyan); font-weight: 700; text-decoration: none;
   }
   .btn-ghost:hover, .btn-ghost:focus { background: rgba(0,229,255,.12); }
 
-  /* Social */
-  .social {
-    list-style: none;
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+  /* Seções */
+  section { padding: 44px 0 8px; }
+  .eyebrow { font-size: .78rem; font-weight: 800; letter-spacing: .16em; color: var(--pink); text-transform: uppercase; }
+  h2 { font-size: clamp(1.45rem, 4.5vw, 2.1rem); margin: 6px 0 10px; color: #fff; line-height: 1.15; }
+  h2 .num { color: var(--cyan); }
+  .lead { color: var(--muted); max-width: 680px; margin-bottom: 18px; }
+  .section-img { width: 100%; border-radius: 18px; border: 1px solid var(--line); margin: 0 0 18px; display: block; }
+  .img-cap { color: var(--muted); font-size: .82rem; margin: -10px 0 18px; }
+
+  /* Card do produto */
+  .card {
+    background: linear-gradient(160deg, #1a0f3d, #12082a);
+    border: 1px solid rgba(0,229,255,.45); border-radius: 20px; padding: 28px;
+    box-shadow: 0 0 32px rgba(168,85,247,.25);
   }
+  .card .by { color: var(--muted); margin-bottom: 10px; }
+  .price { font-size: 2.1rem; font-weight: 800; color: #fff; margin: 6px 0 18px; }
+  .price span { color: var(--pink); }
+  .checklist { list-style: none; margin: 0 0 20px; display: grid; gap: 8px; }
+  .checklist li::before { content: "✓ "; color: var(--cyan); font-weight: 800; }
+
+  /* Passos / módulos */
+  .grid3 { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid3 li, .mod {
+    background: var(--card); border: 1px solid rgba(255,46,126,.4);
+    border-radius: 16px; padding: 20px 18px;
+  }
+  .step-num, .mod-num {
+    display: block; font-size: .85rem; font-weight: 800; letter-spacing: .12em; color: var(--pink);
+  }
+  .mod-num .pages { color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .grid3 h3, .mod h3 { margin: 8px 0 6px; font-size: 1.12rem; color: #fff; }
+  .grid3 p, .mod p, .mod ul { color: var(--muted); font-size: .95rem; }
+  .mod ul { list-style: none; display: grid; gap: 4px; margin-top: 6px; }
+  .mod ul li::before { content: "• "; color: var(--cyan); }
+  .modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .mod { border-color: var(--line); }
+  .mod h3 .tag { color: var(--cyan); }
+
+  /* Tabela BuckMe */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; background: var(--card); font-size: .95rem; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+  thead th { background: #0a1122; color: #fff; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+  td b { color: var(--cyan); }
+  .verified {
+    display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .08em;
+    background: var(--cyan); color: #04222a; border-radius: 999px; padding: 3px 8px; margin-left: 6px;
+  }
+  .table-note { color: var(--muted); font-size: .88rem; margin-top: 10px; }
+
+  /* Alerta amarelo (estilo protótipo) */
+  .alert {
+    background: var(--yellow); color: #1a1500; border-radius: 14px;
+    border-left: 6px solid #b8860b; padding: 18px 20px; margin: 18px 0;
+  }
+  .alert strong { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+  .alert p { font-size: .96rem; }
+
+  /* Regiões / segredos */
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips li {
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 16px; font-weight: 700; font-size: .95rem;
+  }
+  .chips li small { color: var(--muted); font-weight: 400; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .two-col img { width: 100%; border-radius: 16px; border: 1px solid var(--line); }
+
+  /* Episódio */
+  .episode {
+    display: flex; gap: 20px; align-items: center; background: var(--bg2);
+    border: 1px solid rgba(0,229,255,.4); border-radius: 20px; padding: 24px; flex-wrap: wrap;
+  }
+  .episode img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; border: 2px solid var(--pink); flex: 0 0 auto; }
+  .episode h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .episode .meta { color: var(--cyan); font-weight: 700; margin-bottom: 8px; }
+  .episode p { color: var(--muted); margin-bottom: 12px; }
+
+  /* Social */
+  .social { list-style: none; display: flex; gap: 12px; flex-wrap: wrap; }
   .social a {
-    display: inline-block;
-    padding: 11px 18px;
-    border-radius: 999px;
-    background: #1a0f3d;
-    border: 1px solid rgba(168,85,247,.6);
-    color: var(--text);
-    font-weight: 700;
-    text-decoration: none;
+    display: inline-block; padding: 11px 18px; border-radius: 999px;
+    background: #1a0f3d; border: 1px solid rgba(168,85,247,.6);
+    color: var(--text); font-weight: 700; text-decoration: none;
   }
   .social a:hover, .social a:focus { border-color: var(--cyan); color: var(--cyan); }
 
-  footer {
-    border-top: 1px solid rgba(255,46,166,.4);
-    padding: 28px 20px 40px;
-    text-align: center;
-    color: var(--muted);
-  }
+  footer { border-top: 1px solid rgba(255,46,126,.4); padding: 28px 20px 24px; text-align: center; color: var(--muted); margin-top: 44px; }
   footer strong { color: var(--text); }
+  footer p { max-width: 640px; margin: 0 auto 8px; font-size: .9rem; }
 
-  @media (max-width: 640px) {
-    section { padding: 36px 0; }
-    .steps { grid-template-columns: 1fr; }
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+    .hero-cover { max-width: 240px; }
+    .grid3, .modules, .two-col { grid-template-columns: 1fr; }
     .episode { flex-direction: column; text-align: center; }
     .episode img { width: 160px; height: 160px; }
     .cta { display: block; text-align: center; }
+    .stats b { font-size: 1.05rem; }
+    section { padding: 36px 0 4px; }
+    .topbar .mini-cta { display: none; }
   }
 </style>
 </head>
 <body>
 
+<div class="sticky-cta" role="region" aria-label="Comprar o guia">
+  <span class="sc-price">US$ 10,00<small>Guia GAMER 2027</small></span>
+  <a class="btn-buy" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero entrar — US$ 10,00</a>
+</div>
+
+<div class="topbar">
+  <span class="badge">GUIA ESTRATÉGICO NÃO OFICIAL</span>
+  <span class="badge cyan">MOBILE 9:16</span>
+  <a class="mini-cta" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero entrar — US$ 10,00 →</a>
+</div>
+
 <header class="hero">
-  <div class="wrap">
-    <img class="logo" src="assets/logo-oraculo-de-leonida.jpg" alt="Logotipo Oráculo de Leonida">
-    <h1>Oráculo de Leonida — Cobertura independente GTA VI</h1>
-    <p class="slogan">Seu próximo destino é Leonida.</p>
-    <p class="intro">O universo de GTA VI fica ainda melhor quando a gente explora junto. Entre para o Oráculo de Leonida: comunidade, guia do mapa e podcasts diários em um só lugar.</p>
+  <div class="wrap hero-grid">
+    <div>
+      <img class="logo" src="assets/logo-oraculo-de-leonida.jpg" alt="Logotipo Oráculo de Leonida">
+      <p class="kicker">ORÁCULO DE LEONIDA • COBERTURA INDEPENDENTE GTA VI</p>
+      <h1>Leonida <span class="pink">100%</span><br>&amp; Protocolo <span class="cyan">BuckMe</span></h1>
+      <p class="slogan">Seu próximo destino é Leonida.</p>
+      <p class="intro">O universo de GTA VI fica ainda melhor quando a gente explora junto. Entre para o Oráculo de Leonida: comunidade, guia do mapa e podcasts diários em um só lugar — manual tático para ler no celular, com o controle na mão.</p>
+      <div class="stats" aria-label="Números do guia">
+        <div><b>82 págs.</b><span>GUIA COMPLETO</span></div>
+        <div><b>06</b><span>MÓDULOS</span></div>
+        <div><b>17</b><span>SEGREDOS</span></div>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero entrar — US$ 10,00</a>
+        <a class="btn-ghost" href="https://oraculodeleonida.hotmart.app/">Ver a página na Hotmart</a>
+      </div>
+      <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
+    </div>
+    <div>
+      <img class="hero-cover" src="assets-drive/capa-mobile-9x16.jpg" alt="Capa do guia Leonida 100% & Protocolo BuckMe, arte Leonida Twilight">
+      <p class="hero-cover-cap">Capa do guia — arte Leonida Twilight, do projeto do guia.</p>
+    </div>
   </div>
 </header>
 
@@ -215,37 +273,161 @@
 
   <section id="guia" aria-labelledby="guia-titulo">
     <div class="card">
+      <p class="eyebrow">Comunidade + ebook + podcasts</p>
       <h2 id="guia-titulo">Guia o Oráculo de Leonida - GAMER 2027</h2>
       <p class="by">por Oraculo de Leonida</p>
       <p class="price">US$ <span>10,00</span></p>
+      <ul class="checklist">
+        <li>Guia do mapa de Leonida, em 6 módulos</li>
+        <li>Protocolo BuckMe: economia auditada e rotas de lucro</li>
+        <li>Podcasts todos os dias sobre GTA VI</li>
+        <li>Comunidade Oráculo de Leonida</li>
+      </ul>
       <a class="cta" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero entrar — US$ 10,00</a>
       <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
-      <a class="hotmart-link" href="https://oraculodeleonida.hotmart.app/">Ver a página na Hotmart</a>
+      <a href="https://oraculodeleonida.hotmart.app/">Ver a página na Hotmart</a>
     </div>
   </section>
 
   <section id="o-que-espera" aria-labelledby="espera-titulo">
+    <p class="eyebrow">Dentro da comunidade</p>
     <h2 id="espera-titulo">O que espera por você</h2>
-    <ol class="steps">
-      <li>
-        <span class="step-num">01</span>
-        <h3>EXPLORE</h3>
-        <p>Guia do mapa de Leonida</p>
-      </li>
-      <li>
-        <span class="step-num">02</span>
-        <h3>DÊ O PLAY</h3>
-        <p>Podcasts todos os dias</p>
-      </li>
-      <li>
-        <span class="step-num">03</span>
-        <h3>FAÇA PARTE</h3>
-        <p>Uma comunidade com você</p>
-      </li>
+    <ol class="grid3">
+      <li><span class="step-num">01</span><h3>EXPLORE</h3><p>Guia do mapa de Leonida</p></li>
+      <li><span class="step-num">02</span><h3>DÊ O PLAY</h3><p>Podcasts todos os dias</p></li>
+      <li><span class="step-num">03</span><h3>FAÇA PARTE</h3><p>Uma comunidade com você</p></li>
     </ol>
   </section>
 
+  <section id="modulos" aria-labelledby="modulos-titulo">
+    <p class="eyebrow">Índice do guia • Edição completa de 82 páginas</p>
+    <h2 id="modulos-titulo">Os 6 módulos do guia</h2>
+    <p class="lead">Do setup das primeiras horas até a Platina, seguindo a ordem do jogo. Os números de páginas são os do protótipo do guia.</p>
+    <div class="modules">
+      <article class="mod">
+        <span class="mod-num">MÓDULO 01 <span class="pages">• Págs. 05–15</span></span>
+        <h3>Primeiras 5 Horas</h3>
+        <ul><li>Setup 30 FPS e ajuste fino de mira/deadzone</li><li>Arsenal grátis e as 5 Expanded Ammu-Nations</li><li>Alerta Tourist Trap no Cap. 1</li></ul>
+      </article>
+      <article class="mod">
+        <span class="mod-num">MÓDULO 02 <span class="pages">• Págs. 16–31</span></span>
+        <h3>Protocolo BuckMe</h3>
+        <ul><li>Economia real e rotas de lucro</li><li>Receptadores e o corte por delegar entregas</li><li>3 joalherias + 5 bancos (~US$ 82k em 25 min)</li></ul>
+      </article>
+      <article class="mod">
+        <span class="mod-num">MÓDULO 03 <span class="pages">• Págs. 32–44</span></span>
+        <h3>Atlas de Leonida</h3>
+        <ul><li>6 regiões mapeadas</li><li>Rádios secretas WAiNK</li><li>20 Operações de Gangue ocultas</li></ul>
+      </article>
+      <article class="mod">
+        <span class="mod-num">MÓDULO 04 <span class="pages">• Págs. 45–51</span></span>
+        <h3>Combate &amp; Fuga</h3>
+        <ul><li>Sinergia Jason &amp; Lucia</li><li>Cop Scanner e fuga em 90 s</li><li>Focus compartilhado (L3+R3)</li></ul>
+      </article>
+      <article class="mod">
+        <span class="mod-num">MÓDULO 05 <span class="pages">• Págs. 52–69</span></span>
+        <h3>Segredos &amp; Easter Eggs</h3>
+        <ul><li>Rota Norte → Sul de colecionáveis</li><li>Portal Vice City 2002 e Lab Alienígena</li><li>17 Easter Eggs</li></ul>
+      </article>
+      <article class="mod">
+        <span class="mod-num">MÓDULO 06 <span class="pages">• Págs. 70–82</span></span>
+        <h3>Platina / 100%</h3>
+        <ul><li>91 missões em 5 capítulos, sem replay de missão</li><li>Regra dos 15 saves manuais</li><li>Checklist “A Long Road”: 35 requisitos</li></ul>
+      </article>
+    </div>
+    <div class="cta-row">
+      <a class="cta" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero o guia completo — US$ 10,00</a>
+    </div>
+    <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
+  </section>
+
+  <section id="buckme" aria-labelledby="buckme-titulo">
+    <p class="eyebrow">Módulo 02 • Economia auditada <span class="verified">VERIFICADO</span></p>
+    <h2 id="buckme-titulo">Protocolo BuckMe &amp; Family Savings</h2>
+    <p class="lead">Os 4 compartimentos de dinheiro, tetos da conta corrente e descontos definitivos. Depósitos na Family Savings são irreversíveis, elevam o limite da conta corrente e alteram os créditos finais da campanha.</p>
+    <img class="section-img" src="assets-drive/abertura-vice-city.jpg" alt="Skyline neon de Vice City, abertura do módulo de Vice City do guia">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Patamar</th><th>Meta na poupança</th><th>Teto da conta</th><th>Benefício permanente</th></tr></thead>
+        <tbody>
+          <tr><td><b>Buckin' Broke</b></td><td>US$ 5k</td><td>US$ 15k</td><td>Bônus de +US$ 2.000 de juros no Cap. 1</td></tr>
+          <tr><td><b>BuckMe Dry</b></td><td>US$ 10k</td><td>US$ 100k</td><td>20% OFF em viagens RydeMe</td></tr>
+          <tr><td><b>BuckMe Gold</b></td><td>US$ 100k</td><td>US$ 500k</td><td>20% OFF nas 8 garagens pessoais</td></tr>
+          <tr><td><b>BuckMe Black</b></td><td>US$ 500k</td><td>US$ 2M</td><td>10% OFF em pinturas (liveries)</td></tr>
+          <tr><td><b>Rich as Buck</b></td><td>US$ 1M–2M</td><td>US$ 2M</td><td>Desbloqueia variação rica do desfecho</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Tabela do protótipo do guia (Mód. 02, págs. 16–31), conferida com a auditoria pós-lançamento do projeto.</p>
+
+    <div class="alert" role="alert">
+      <strong>⚠️ PONTO SEM RETORNO NO CAP. 1 — MISSÃO “TOURIST TRAP”</strong>
+      <p>Logo após <em>Recalibration</em>, Jason perde 100% do bolso, do soalho, da conta Checking e do carro Ganado. Antes de iniciar: trave US$ 5.000 na Family Savings (vira US$ 7k), gaste a sobra em silenciadores/armas na Ammu-Nation e conclua <em>Hey, Arnold</em>.</p>
+    </div>
+    <img class="section-img" src="assets-drive/tourist-trap.jpg" alt="Cena tática do Tourist Trap: celular BuckMe, dinheiro no piso e armas que ficam">
+    <p class="img-cap">Tourist Trap — o que some e o que fica, no guia.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero entrar — US$ 10,00</a>
+    </div>
+    <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
+  </section>
+
+  <section id="atlas" aria-labelledby="atlas-titulo">
+    <p class="eyebrow">Módulo 03 • Atlas tático</p>
+    <h2 id="atlas-titulo">Atlas de Leonida: 6 regiões</h2>
+    <p class="lead">Mapa oficial de Leonida e as 6 regiões do guia, com fontes de lucro e segredos-chave por região.</p>
+    <img class="section-img" src="assets-drive/mapa-oficial-leonida.jpg" alt="Mapa oficial de Leonida, Rockstar Games">
+    <p class="img-cap">Mapa oficial de Leonida (Rockstar Games), usado no guia.</p>
+    <ul class="chips">
+      <li>Vice City <small>• Vice-Dale</small></li>
+      <li>Port Gellhorn <small>• Kelly</small></li>
+      <li>Grassrivers <small>• Mariana</small></li>
+      <li>Ambrosia <small>• Leonard</small></li>
+      <li>Leonida Keys <small>• Mariana</small></li>
+      <li>Monte Kalaga <small>• Lummox</small></li>
+    </ul>
+    <p class="lead" style="margin-top:16px;">No guia: 2 rádios secretas WAiNK (The Vault + 4 pôsteres de <em>Sniper of La Perle</em>), 102 cartas em Vice City e os 5 sets subaquáticos de Kenton nas Keys.</p>
+  </section>
+
+  <section id="segredos" aria-labelledby="segredos-titulo">
+    <p class="eyebrow">Módulo 05 • Rota Norte → Sul</p>
+    <h2 id="segredos-titulo">17 segredos &amp; Easter Eggs</h2>
+    <div class="two-col">
+      <img src="assets-drive/segredo-mario-luigi.jpg" alt="Segredo Mario & Luigi nas ruínas de Leonida">
+      <div>
+        <p class="lead">Colecionáveis e especiais ilustrados no guia, do Portal Vice City 2002 ao Lab Alienígena.</p>
+        <ul class="checklist">
+          <li>Portal Vice City 2002 — 12 alavancas LPL, das 19h às 06h</li>
+          <li>Lab Alienígena — buff permanente</li>
+          <li>Mario &amp; Luigi, Eclipse Paul Walker</li>
+          <li>Chapéu Arthur Morgan, Cool Dog e Morse</li>
+          <li>Flamingos, meteoritos noturnos e Kenton</li>
+        </ul>
+        <a class="btn-ghost" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Ver todos no guia — US$ 10,00</a>
+        <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="platina" aria-labelledby="platina-titulo">
+    <p class="eyebrow">Módulo 06 • Blindagem da Platina</p>
+    <h2 id="platina-titulo">Checklist 100% &amp; Platina</h2>
+    <img class="section-img" src="assets-drive/abertura-platina-100.jpg" alt="Troféu bússola dourada e cidade neon, abertura do módulo pós-jogo 100%">
+    <ul class="checklist">
+      <li>História principal: 91 missões em 5 capítulos — 50% do peso</li>
+      <li>Troféu “A Long Road”: 35 categorias, ~200 h estimadas</li>
+      <li>39 Gang Ops (19 no mapa + 20 ocultas) e US$ 400k cercados</li>
+      <li>Corridas (30/40) e colecionáveis — 25% do peso</li>
+      <li>Sem replay de missão: salve nos 15 slots manuais</li>
+    </ul>
+    <div class="alert" role="alert">
+      <strong>⚠️ DUAS ARMADILHAS CLÁSSICAS DE CAMPANHA</strong>
+      <p>1) Meditação no Cap. 1: aceite meditar com Lucia em Key Lento.<br>2) Alvan West (Trophy Room): vá SOZINHO — levar parceiro cancela o rapto e encerra a missão.</p>
+    </div>
+  </section>
+
   <section id="episodio-1" aria-labelledby="episodio-titulo">
+    <p class="eyebrow">Podcast diário</p>
     <h2 id="episodio-titulo">Episódio 1 do podcast</h2>
     <div class="episode">
       <img src="assets/logo-oraculo-de-leonida.jpg" alt="Logotipo Oráculo de Leonida">
@@ -266,12 +448,17 @@
       <li><a href="https://www.instagram.com/_u/oraculodeleonida">Instagram</a></li>
       <li><a href="https://oraculodeleonida.hotmart.app/">Hotmart</a></li>
     </ul>
+    <div class="cta-row" style="margin-top:24px;">
+      <a class="cta" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero entrar — US$ 10,00</a>
+    </div>
+    <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
   </section>
 
 </main>
 
 <footer>
   <p><strong>Oráculo de Leonida</strong> — Cobertura independente GTA VI • Tips • Trivia • Tarot</p>
+  <p>Guia estratégico não oficial, 100% independente. Não afiliado à Rockstar Games. Conteúdo do guia baseado no protótipo “Leonida 100% &amp; Protocolo BuckMe” e na auditoria pós-lançamento do projeto.</p>
 </footer>
 
 </body>
