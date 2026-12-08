@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oráculo de Leonida — Cobertura independente GTA VI</title>
+<meta name="description" content="O universo de GTA VI fica ainda melhor quando a gente explora junto. Entre para o Oráculo de Leonida: comunidade, guia do mapa e podcasts diários em um só lugar.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0618;
+    --bg2: #140a2e;
+    --pink: #ff2ea6;
+    --cyan: #00e5ff;
+    --purple: #a855f7;
+    --text: #f4f0ff;
+    --muted: #c9bfe8;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--cyan); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero {
+    position: relative;
+    text-align: center;
+    padding: 56px 20px 48px;
+    background:
+      linear-gradient(180deg, rgba(10,6,24,0.55) 0%, rgba(10,6,24,0.92) 78%, var(--bg) 100%),
+      url("assets/banner-oraculo-de-leonida.jpg") center / cover no-repeat;
+    border-bottom: 3px solid var(--pink);
+  }
+  .logo {
+    width: min(280px, 72vw);
+    height: auto;
+    border-radius: 24px;
+    border: 3px solid var(--cyan);
+    box-shadow: 0 0 32px rgba(0,229,255,.55), 0 0 64px rgba(255,46,166,.35);
+    background: #000;
+  }
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(1.9rem, 6vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: .01em;
+    background: linear-gradient(90deg, var(--cyan), var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .slogan {
+    margin-top: 12px;
+    font-size: clamp(1.15rem, 4vw, 1.6rem);
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(255,46,166,.8);
+  }
+  .intro {
+    max-width: 640px;
+    margin: 18px auto 0;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+
+  /* Sections */
+  section { padding: 48px 0; }
+  h2 {
+    font-size: clamp(1.4rem, 4.5vw, 2rem);
+    margin-bottom: 16px;
+    color: var(--cyan);
+  }
+  h2 .num { color: var(--pink); }
+
+  /* Product card */
+  .card {
+    background: linear-gradient(160deg, #1a0f3d, #12082a);
+    border: 1px solid rgba(0,229,255,.45);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 0 32px rgba(168,85,247,.25);
+  }
+  .card h2 { margin-bottom: 6px; }
+  .card .by { color: var(--muted); margin-bottom: 12px; }
+  .price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 8px 0 20px;
+  }
+  .price span { color: var(--pink); }
+  .cta {
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 0 24px rgba(255,46,166,.55);
+  }
+  .cta:hover, .cta:focus { filter: brightness(1.15); }
+  .cta-note { margin-top: 12px; color: var(--muted); font-size: .95rem; }
+  .hotmart-link { display: inline-block; margin-top: 16px; }
+
+  /* Steps */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .steps li {
+    background: var(--bg2);
+    border: 1px solid rgba(255,46,166,.4);
+    border-radius: 16px;
+    padding: 22px 18px;
+  }
+  .steps .step-num {
+    display: block;
+    font-size: .9rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: var(--pink);
+  }
+  .steps h3 { margin: 8px 0 6px; font-size: 1.15rem; color: #fff; }
+  .steps p { color: var(--muted); }
+
+  /* Episode */
+  .episode {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: var(--bg2);
+    border: 1px solid rgba(0,229,255,.4);
+    border-radius: 20px;
+    padding: 24px;
+    flex-wrap: wrap;
+  }
+  .episode img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid var(--pink);
+    flex: 0 0 auto;
+  }
+  .episode h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .episode .meta { color: var(--cyan); font-weight: 700; margin-bottom: 8px; }
+  .episode p { color: var(--muted); margin-bottom: 12px; }
+  .btn-ghost {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn-ghost:hover, .btn-ghost:focus { background: rgba(0,229,255,.12); }
+
+  /* Social */
+  .social {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .social a {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: #1a0f3d;
+    border: 1px solid rgba(168,85,247,.6);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .social a:hover, .social a:focus { border-color: var(--cyan); color: var(--cyan); }
+
+  footer {
+    border-top: 1px solid rgba(255,46,166,.4);
+    padding: 28px 20px 40px;
+    text-align: center;
+    color: var(--muted);
+  }
+  footer strong { color: var(--text); }
+
+  @media (max-width: 640px) {
+    section { padding: 36px 0; }
+    .steps { grid-template-columns: 1fr; }
+    .episode { flex-direction: column; text-align: center; }
+    .episode img { width: 160px; height: 160px; }
+    .cta { display: block; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/logo-oraculo-de-leonida.jpg" alt="Logotipo Oráculo de Leonida">
+    <h1>Oráculo de Leonida — Cobertura independente GTA VI</h1>
+    <p class="slogan">Seu próximo destino é Leonida.</p>
+    <p class="intro">O universo de GTA VI fica ainda melhor quando a gente explora junto. Entre para o Oráculo de Leonida: comunidade, guia do mapa e podcasts diários em um só lugar.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="guia" aria-labelledby="guia-titulo">
+    <div class="card">
+      <h2 id="guia-titulo">Guia o Oráculo de Leonida - GAMER 2027</h2>
+      <p class="by">por Oraculo de Leonida</p>
+      <p class="price">US$ <span>10,00</span></p>
+      <a class="cta" href="https://pay.hotmart.com/X108849685N?bid=1796709445297">Quero entrar — US$ 10,00</a>
+      <p class="cta-note">Você será direcionado ao checkout da Hotmart</p>
+      <a class="hotmart-link" href="https://oraculodeleonida.hotmart.app/">Ver a página na Hotmart</a>
+    </div>
+  </section>
+
+  <section id="o-que-espera" aria-labelledby="espera-titulo">
+    <h2 id="espera-titulo">O que espera por você</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">01</span>
+        <h3>EXPLORE</h3>
+        <p>Guia do mapa de Leonida</p>
+      </li>
+      <li>
+        <span class="step-num">02</span>
+        <h3>DÊ O PLAY</h3>
+        <p>Podcasts todos os dias</p>
+      </li>
+      <li>
+        <span class="step-num">03</span>
+        <h3>FAÇA PARTE</h3>
+        <p>Uma comunidade com você</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="episodio-1" aria-labelledby="episodio-titulo">
+    <h2 id="episodio-titulo">Episódio 1 do podcast</h2>
+    <div class="episode">
+      <img src="assets/logo-oraculo-de-leonida.jpg" alt="Logotipo Oráculo de Leonida">
+      <div>
+        <h3>Rita, a vidente que sabe o seu save</h3>
+        <p class="meta">Episódio 1 • 10 min 56 s</p>
+        <p>Em Grayson, a vidente Rita lê a palma da mão e as falas dela mudam com o seu save em GTA VI.</p>
+        <a class="btn-ghost" href="https://www.youtube.com/@OraculodeLeonida">Ouvir no YouTube @OraculodeLeonida</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="redes" aria-labelledby="redes-titulo">
+    <h2 id="redes-titulo">Siga o Oráculo de Leonida</h2>
+    <ul class="social">
+      <li><a href="https://www.youtube.com/@OraculodeLeonida">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@oraculodeleonida">TikTok</a></li>
+      <li><a href="https://www.instagram.com/_u/oraculodeleonida">Instagram</a></li>
+      <li><a href="https://oraculodeleonida.hotmart.app/">Hotmart</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>Oráculo de Leonida</strong> — Cobertura independente GTA VI • Tips • Trivia • Tarot</p>
+</footer>
+
+</body>
+</html>
