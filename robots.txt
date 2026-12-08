@@ -1,0 +1,10 @@
+# robots.txt — Oráculo de Leonida
+# https://oraculoleonida.github.io/robots.txt
+# Gerado em 2026-12-08. GitHub Pages serve este arquivo da raiz do repositório.
+# NÃO remover o arquivo de verificação do Search Console:
+# google6a0d1868fbf69084.html (deve permanecer na raiz do repositório).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://oraculoleonida.github.io/sitemap.xml
